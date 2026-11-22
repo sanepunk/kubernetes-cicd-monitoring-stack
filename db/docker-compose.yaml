@@ -1,0 +1,20 @@
+services:
+  postgres:
+    environment:
+      - POSTGRES_DB=backend_starter
+      - POSTGRES_USER:postgres
+      - POSTGRES_PASSWORD=Trustno1
+    # image: postgres:17
+    build:
+      context: ./.
+      dockerfile: Dockerfile.postgres
+    ports:
+      - "5432:5432"
+    network_mode: host
+  # mysql:
+  #   image: mysql:8
+  #   environment:
+  #     - MYSQL_DATABASE=backend_starter
+  #     - MYSQL_ROOT_PASSWORD=Trustno1
+  #   ports:
+  #     - "3306:3306"
