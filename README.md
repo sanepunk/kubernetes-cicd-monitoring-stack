@@ -10,6 +10,7 @@ Complete Kubernetes setup for a three-tier web application with monitoring and l
 - **Monitoring**: Prometheus + Grafana with dashboards
 - **Logging**: Elasticsearch + Kibana
 - **GitOps**: ArgoCD for continuous deployment
+- **Authentication**: Auth0 OIDC with Kubernetes RBAC
 
 ## Architecture
 
@@ -96,10 +97,17 @@ kubectl port-forward svc/argocd-server -n argocd 8081:443
 ## Project Structure
 
 ```
-deployment/          # All Kubernetes YAML files
+deployment/          # Application Kubernetes manifests
 db/                  # Database initialization files
 grafana-dashboards/  # Pre-built Grafana dashboards
+rbac-auth0/           # Auth0 OIDC and Kubernetes RBAC configuration
 ```
+
+## Auth0 Kubernetes Access
+
+The `rbac-auth0/` folder contains the configuration for connecting Auth0 users and groups to Kubernetes RBAC.
+
+For prerequisites, OIDC setup, user access, permissions, testing, and troubleshooting, see the [Auth0 Kubernetes RBAC guide](rbac-auth0/README.md).
 
 ## Useful Commands
 
