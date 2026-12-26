@@ -134,12 +134,6 @@ kubectl apply -f .\rbac-auth0\applier.yaml
 kubectl apply -f .\rbac-auth0\deleter.yaml
 ```
 
-Or apply the complete directory:
-
-```powershell
-kubectl apply -f .\rbac-auth0\
-```
-
 Review the bindings:
 
 ```powershell
